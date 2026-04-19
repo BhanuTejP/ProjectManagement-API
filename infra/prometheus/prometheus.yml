@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "pm-api"
+    static_configs:
+      - targets: ["api:8000"]
+    metrics_path: /metrics
+    # /metrics is NOT behind JWT auth — it is isolated to the internal
+    # Docker network. In production, use mutual TLS or a bearer token file.
